@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Feedback Form</title>
+    <style>
+        body { font-family: Arial; width: 400px; margin: 30px auto; }
+        label { font-weight: bold; }
+        input, select, textarea { width: 100%; margin-bottom: 10px; padding: 5px; }
+        .success { color: green; font-weight: bold; display: none; }
+    </style>
+</head>
+<body>
+
+    <h2>Student Feedback Form</h2>
+
+    <form id="feedbackForm">
+        <label>Name:</label>
+        <input type="text" id="name">
+
+        <label>Course:</label>
+        <input type="text" id="course">
+
+        <label>Rating:</label>
+        <select id="rating">
+            <option value="">Choose rating</option>
+            <option>1</option>
+            <option>2</option>
+            <option>3</option>
+            <option>4</option>
+            <option>5</option>
+        </select>
+
+        <label>Comments:</label>
+        <textarea id="comments" rows="3"></textarea>
+
+        <label>Upload File:</label>
+        <input type="file" id="fileUpload">
+
+        <button type="submit">Submit</button>
+    </form>
+
+    <p class="success" id="successMsg">Feedback submitted successfully!</p>
+
+    <script>
+        document.getElementById("feedbackForm").addEventListener("submit", function(e){
+            e.preventDefault();
+
+            const name = document.getElementById("name").value.trim();
+            const course = document.getElementById("course").value.trim();
+            const rating = document.getElementById("rating").value;
+            const comments = document.getElementById("comments").value.trim();
+            const file = document.getElementById("fileUpload").files[0];
+
+            // Validation
+            if (!name || !course || !rating) {
+                alert("Please fill all required fields!");
+                return;
+            }
+
+            // Log data
+            console.log("Name:", name);
+            console.log("Course:", course);
+            console.log("Rating:", rating);
+            console.log("Comments:", comments);
+            console.log("Uploaded File:", file ? file.name : "No file uploaded");
+
+            // Success message
+            document.getElementById("successMsg").style.display = "block";
+
+            // Optionally, clear form
+            document.getElementById("feedbackForm").reset();
+        });
+    </script>
+
+</body>
+</html>
